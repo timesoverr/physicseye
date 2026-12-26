@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhysicsEye · Motion lab</title>
+<meta name="description" content="Track motion in local videos, estimate physical parameters and test predictions against held-out frames. No server or sign-in.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cellipse cx='18' cy='18' rx='16' ry='9' transform='rotate(-30 18 18)' fill='none' stroke='%233ce1c8' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%233ce1c8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head><body>
+<header><div class="shell top">
+<div class="brand"><svg viewBox="0 0 48 44" fill="none" aria-hidden="true"><g transform="rotate(-31 24 22)"><path d="M3 22Q23 -3 45 22Q23 47 3 22Z" stroke="currentColor" stroke-width="3.3"/><circle cx="24" cy="22" r="6.7" fill="currentColor"/><circle cx="42" cy="12" r="3.1" fill="currentColor"/></g></svg>PhysicsEye</div><span class="local" data-i="local"></span>
+<div class="spacer"></div>
+<button type="button" id="language" class="bare">中文</button>
+<button type="button" id="help" class="bare" data-icon="book"><span data-i="guide"></span></button>
+<button type="button" id="export" data-icon="down"><span data-i="export"></span></button>
+<button type="button" class="primary" id="import" data-icon="upload"><span data-i="import"></span></button>
+</div></header>
+<main class="shell">
+<div class="titlebar">
+<button type="button" id="scene" class="bare" data-icon="layers"><span id="sceneTitle"></span><span data-icon="chevron"></span></button>
+<span class="source" id="source"></span>
+<div class="spacer"></div>
+<div class="switch"><button type="button" id="normal" data-icon="target"><span data-i="tracking"></span></button><button type="button" id="sandbox" data-icon="cube"><span data-i="sandbox"></span></button></div>
+</div>
+<div class="workspace">
+<section class="visual">
+<div id="player" class="panel">
+<div id="stage"><canvas id="canvas" width="1200" height="675" aria-label="Motion viewport"></canvas>
+<div class="hud"><span id="hud"></span><div class="spacer"></div>
+<button type="button" id="overlay" data-icon="eye"></button><button type="button" id="full" data-icon="expand"></button></div>
+<div id="hint" hidden></div>
+</div>
+<div class="transport">
+<button type="button" id="play" class="primary" data-icon="play"></button>
+<button type="button" id="prev" class="bare" data-icon="prev"></button>
+<button type="button" id="next" class="bare" data-icon="next"></button>
+<div class="seek"><input type="range" id="scrub" min="0" max="4.2" step="any" value="1.38" aria-label="Time"><span id="cutMark"></span></div>
+<span class="tc"><b id="clock"></b> / <span id="end"></span></span>
+<select id="speed" aria-label="Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+</div></div>
+<section class="panel plot">
+<div class="row plothead"><h2 data-icon="chart"><span data-i="chart"></span></h2><div class="spacer"></div><div class="switch" id="plots"><button type="button" data-plot="position" data-i="position"></button><button type="button" data-plot="velocity" data-i="velocity"></button><button type="button" data-plot="residual" data-i="residual"></button></div></div>
+<canvas id="graph" aria-label="Time series"></canvas>
+<div class="legend row"><span class="obs" data-i="obs"></span><span class="pred" id="pred"></span><span class="split" data-i="split"></span><span class="spacer"></span><output id="value"></output></div>
+</section></section>
+<aside id="inspector" class="panel">
+<div class="row paneHead"><h2 data-icon="tune"><span id="paneTitle"></span></h2><span class="spacer"></span><button type="button" id="setup" data-icon="ruler"><span data-i="setup"></span></button></div>
+<div id="controls"></div>
+<div id="fitted"></div>
+<div class="fitRange">
+<div class="row"><label data-i="window" for="cutoff"></label><span class="spacer"></span><output id="splitTime"></output><input id="splitNumber" type="number" step="any" aria-label="Fit through seconds"><span class="small">s</span></div>
+<input type="range" id="cutoff" step=".01" aria-label="Fit until">
+<div class="row small"><span id="train"></span><span class="spacer"></span><span id="test"></span></div>
+</div>
+<div id="validation"></div><div id="events" hidden></div>
+</aside></div>
+<footer class="row"><span data-icon="shield" data-i="privacy"></span><div class="spacer"></div><span>PhysicsEye v0.1.0</span><a href="https://github.com/timesoverr/physicseye" rel="noopener noreferrer" target="_blank" data-icon="code">GitHub</a></footer>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><span class="spacer"></span><button type="button" id="close" class="bare" aria-label="Close" data-icon="x"></button></div><div id="body"></div></dialog>
+<input type="file" id="file" accept="video/*,.csv" hidden>
+<video id="video" muted playsinline preload="auto" hidden></video>
+<div id="notice" hidden role="status"></div>
+<script type="module" src="src/app.js"></script>
+</body></html>

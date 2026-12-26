@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.artifacts/
+*.log
+.DS_Store
+*.mp4
+*.webm
+.env*
+*.csv
+*.mov
+*.avi
+*.mkv
